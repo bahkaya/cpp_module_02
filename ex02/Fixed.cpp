@@ -6,7 +6,7 @@
 /*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 20:12:26 by bahkaya           #+#    #+#             */
-/*   Updated: 2026/12/14 20:12:26 by bahkaya          ###   ########.fr       */
+/*   Updated: 2026/12/16 22:25:09 by bahkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,106 @@ std::ostream &operator<<(std::ostream &out, const Fixed &fixed)
 {
 	out << fixed.toFloat();
 	return (out);
+}
+
+bool Fixed::operator==(const Fixed &value) const
+{
+	return(_fixedPoint == value._fixedPoint);
+}
+bool Fixed::operator!=(const Fixed &value) const
+{
+	return(_fixedPoint != value._fixedPoint);
+}
+bool Fixed::operator>(const Fixed &value) const
+{
+	return(_fixedPoint > value._fixedPoint);
+}
+bool Fixed::operator<(const Fixed &value) const
+{
+	return(_fixedPoint < value._fixedPoint);
+}
+bool Fixed::operator>=(const Fixed &value) const
+{
+	return(_fixedPoint >= value._fixedPoint);
+}
+bool Fixed::operator<=(const Fixed &value) const
+{
+	return(_fixedPoint <= value._fixedPoint);
+}
+
+Fixed &Fixed::min(Fixed &a, Fixed &b)
+{
+	if (a < b)
+		return (a);
+	return (b);
+}
+
+Fixed &Fixed::max(Fixed &a, Fixed &b)
+{
+	if(a > b)
+		return(a);
+	return (b);
+}
+
+const Fixed &Fixed::min(const Fixed &a, const Fixed &b)
+{
+	if (a < b)
+		return (a);
+	return (b);
+}
+
+const Fixed &Fixed::max(const Fixed &a, const Fixed &b)
+{
+	if(a > b)
+		return(a);
+	return (b);
+}
+Fixed Fixed::operator+(const Fixed &value) const
+{
+	Fixed total;
+	total.setRawBits(_fixedPoint + value._fixedPoint);
+	return(total);
+}
+Fixed Fixed::operator-(const Fixed &value) const
+{
+	Fixed total;
+	total.setRawBits(_fixedPoint - value._fixedPoint);
+	return(total);
+}
+Fixed Fixed::operator*(const Fixed &value) const
+{
+	Fixed total;
+	total.setRawBits(((long)_fixedPoint * value._fixedPoint) / (1 << _fractionBits));
+	return(total);
+}
+
+Fixed Fixed::operator/(const Fixed &value) const
+{
+	Fixed total;
+	total.setRawBits(((long)_fixedPoint * (1 << _fractionBits)) / value._fixedPoint);
+	return(total);
+}
+
+Fixed &Fixed::operator++(void)
+{
+	_fixedPoint++;
+	return(*this);
+}
+Fixed Fixed::operator++(int)
+{
+	Fixed old(*this);
+	_fixedPoint++;
+	return(*this);
+	
+}
+Fixed &Fixed::operator--(void)
+{
+	_fixedPoint--;
+	return(*this);
+}
+Fixed Fixed::operator--(int)
+{
+	Fixed old;
+	_fixedPoint--;
+	return(old);
 }
