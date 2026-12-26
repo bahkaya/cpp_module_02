@@ -6,7 +6,7 @@
 /*   By: bahkaya <bahkaya@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 20:12:26 by bahkaya           #+#    #+#             */
-/*   Updated: 2026/12/16 22:25:09 by bahkaya          ###   ########.fr       */
+/*   Updated: 2026/12/26 16:42:28 by bahkaya          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,18 +156,21 @@ Fixed &Fixed::operator++(void)
 	_fixedPoint++;
 	return(*this);
 }
+
 Fixed Fixed::operator++(int)
 {
 	Fixed old(*this);
 	_fixedPoint++;
-	return(*this);
+	return(old);
 	
 }
+
 Fixed &Fixed::operator--(void)
 {
 	_fixedPoint--;
 	return(*this);
 }
+
 Fixed Fixed::operator--(int)
 {
 	Fixed old;
